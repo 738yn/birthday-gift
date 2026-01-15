@@ -1,115 +1,153 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>生日快乐！</title>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
-            font-family: 'Arial', sans-serif;
-            overflow: hidden;
-            text-align: center;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生日快乐 🎉</title>
 
-        h1 {
-            font-size: 5rem;
-            color: #ff6b6b;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-            animation: bounce 2s infinite;
-        }
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
-        p {
-            font-size: 1.5rem;
-            color: #555;
-            margin-top: 20px;
-        }
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    overflow: hidden;
+}
 
-        /* 这是一个覆盖层，强制用户点击以播放音乐 */
-        #overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.8);
-            color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 2rem;
-            cursor: pointer;
-            z-index: 100;
-        }
+/* 点击遮罩 */
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10;
+    text-align: center;
+}
 
-        /* 简单的跳动动画 */
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-            40% {transform: translateY(-30px);}
-            60% {transform: translateY(-15px);}
-        }
-    </style>
+/* 贺卡主体 */
+.card {
+    background: linear-gradient(145deg, #ffffff, #f3f3f3);
+    width: 90%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.15),
+        inset 0 0 0 rgba(255,255,255,0.6);
+    animation: float 4s ease-in-out infinite;
+}
+
+/* 卡片浮动动画 */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+.card h1 {
+    font-size: 3rem;
+    color: #ff6b6b;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 1.2rem;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* 装饰分割线 */
+.divider {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    border-radius: 2px;
+    margin: 20px auto;
+}
+
+/* 底部小字 */
+.footer {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #999;
+}
+</style>
 </head>
+
 <body>
 
-    <audio id="bgm" loop>
-        <source src="music.mp3" type="audio/mpeg">
-        您的浏览器不支持音频播放。
-    </audio>
+<audio id="bgm" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
 
-    <div id="overlay" onclick="startParty()">
-        🎁 点击签收你的生日礼物 🎁
+<div id="overlay" onclick="startParty()">
+    🎁 点击打开你的生日贺卡 🎁
+</div>
+
+<div class="card">
+    <h1>🎂 生日快乐</h1>
+
+    <div class="divider"></div>
+
+    <p>
+        愿你新的一岁<br>
+        被温柔以待，被幸福包围 ✨<br>
+        所求皆所愿，所行皆坦途。
+    </p>
+
+    <div class="footer">
+        —— 来自一份特别的祝福 💖
     </div>
+</div>
 
-    <h1>🎂 生日快乐! 🎂</h1>
-    <p>愿你的每一天都充满阳光和欢笑！</p>
+<script>
+function startParty() {
+    // 播放音乐
+    var audio = document.getElementById("bgm");
+    audio.play().catch(err => console.log(err));
 
-    <script>
-        function startParty() {
-            // 1. 播放音乐
-            var audio = document.getElementById("bgm");
-            audio.play().catch(function(error) {
-                console.log("播放失败，可能是浏览器限制:", error);
-            });
+    // 隐藏遮罩
+    document.getElementById("overlay").style.display = "none";
 
-            // 2. 隐藏遮罩层
-            document.getElementById("overlay").style.display = "none";
+    // 彩带
+    launchConfetti();
+}
 
-            // 3. 开始放彩带特效
-            launchConfetti();
+function launchConfetti() {
+    var duration = 12 * 1000;
+    var end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 6,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 }
+        });
+        confetti({
+            particleCount: 6,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
         }
+    })();
+}
+</script>
 
-        // 彩带特效函数
-        function launchConfetti() {
-            var duration = 15 * 1000;
-            var animationEnd = Date.now() + duration;
-            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
-
-            var interval = setInterval(function() {
-                var timeLeft = animationEnd - Date.now();
-
-                if (timeLeft <= 0) {
-                    return clearInterval(interval);
-                }
-
-                var particleCount = 50 * (timeLeft / duration);
-                // 随机从左右两边喷射
-                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
-                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
-            }, 250);
-        }
-
-        function randomInRange(min, max) {
-            return Math.random() * (max - min) + min;
-        }
-    </script>
 </body>
 </html>
