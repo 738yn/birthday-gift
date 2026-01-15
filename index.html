@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>生日快乐 🎉</title>
+<title>生日快乐 💗</title>
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
@@ -11,11 +11,11 @@
 body {
     margin: 0;
     height: 100vh;
-    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+    background: linear-gradient(135deg, #fde2e4, #fadadd, #fff1eb);
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
     overflow: hidden;
 }
 
@@ -23,7 +23,7 @@ body {
 #overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.75);
+    background: rgba(255, 182, 193, 0.85);
     color: #fff;
     display: flex;
     justify-content: center;
@@ -32,55 +32,56 @@ body {
     cursor: pointer;
     z-index: 10;
     text-align: center;
+    backdrop-filter: blur(6px);
 }
 
-/* 贺卡主体 */
+/* 贺卡 */
 .card {
-    background: linear-gradient(145deg, #ffffff, #f3f3f3);
+    background: linear-gradient(160deg, #ffffff, #fff7f8);
     width: 90%;
     max-width: 420px;
-    padding: 40px 30px;
-    border-radius: 24px;
+    padding: 42px 30px;
+    border-radius: 28px;
     text-align: center;
     box-shadow:
-        0 20px 40px rgba(0,0,0,0.15),
-        inset 0 0 0 rgba(255,255,255,0.6);
-    animation: float 4s ease-in-out infinite;
+        0 25px 50px rgba(255, 105, 135, 0.25),
+        inset 0 0 30px rgba(255,255,255,0.8);
+    animation: float 5s ease-in-out infinite;
 }
 
-/* 卡片浮动动画 */
+/* 浮动动画 */
 @keyframes float {
     0% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+    50% { transform: translateY(-14px); }
     100% { transform: translateY(0); }
 }
 
 .card h1 {
     font-size: 3rem;
-    color: #ff6b6b;
-    margin-bottom: 15px;
+    color: #ff7a9e;
+    margin-bottom: 18px;
+    letter-spacing: 2px;
 }
 
-.card p {
-    font-size: 1.2rem;
-    color: #555;
-    line-height: 1.8;
-}
-
-/* 装饰分割线 */
 .divider {
-    width: 60px;
+    width: 70px;
     height: 4px;
-    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    background: linear-gradient(to right, #ff9a9e, #fecfef);
     border-radius: 2px;
     margin: 20px auto;
 }
 
-/* 底部小字 */
+.card p {
+    font-size: 1.15rem;
+    color: #666;
+    line-height: 1.9;
+}
+
+/* 底部署名 */
 .footer {
-    margin-top: 20px;
-    font-size: 0.9rem;
-    color: #999;
+    margin-top: 24px;
+    font-size: 0.95rem;
+    color: #aaa;
 }
 </style>
 </head>
@@ -92,7 +93,7 @@ body {
 </audio>
 
 <div id="overlay" onclick="startParty()">
-    🎁 点击打开你的生日贺卡 🎁
+    🎀 轻轻点开你的生日贺卡 🎀
 </div>
 
 <div class="card">
@@ -101,45 +102,34 @@ body {
     <div class="divider"></div>
 
     <p>
-        愿你新的一岁<br>
-        被温柔以待，被幸福包围 ✨<br>
-        所求皆所愿，所行皆坦途。
+        愿你这一岁<br>
+        眼里有光，心中有爱 🌷<br>
+        日子温柔，万事皆甜 💕
     </p>
 
     <div class="footer">
-        —— 来自一份特别的祝福 💖
+        💗 一份专属你的生日祝福
     </div>
 </div>
 
 <script>
 function startParty() {
-    // 播放音乐
-    var audio = document.getElementById("bgm");
-    audio.play().catch(err => console.log(err));
+    const audio = document.getElementById("bgm");
+    audio.play().catch(() => {});
 
-    // 隐藏遮罩
     document.getElementById("overlay").style.display = "none";
-
-    // 彩带
     launchConfetti();
 }
 
 function launchConfetti() {
-    var duration = 12 * 1000;
-    var end = Date.now() + duration;
+    const duration = 12 * 1000;
+    const end = Date.now() + duration;
 
     (function frame() {
         confetti({
-            particleCount: 6,
-            angle: 60,
-            spread: 55,
-            origin: { x: 0 }
-        });
-        confetti({
-            particleCount: 6,
-            angle: 120,
-            spread: 55,
-            origin: { x: 1 }
+            particleCount: 5,
+            spread: 70,
+            origin: { x: Math.random(), y: Math.random() - 0.2 }
         });
 
         if (Date.now() < end) {
